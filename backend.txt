@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <title>House Fashion - Магазин</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>House Fashion</h1>
+    <p class="subtitle">Елегантност. Стил. Увереност.</p>
+  </header>
+
+  <main>
+    <div id="products" class="product-grid"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 House Fashion | Контакт: yordanyordanov910@gmail.com</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

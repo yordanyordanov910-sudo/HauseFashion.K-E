@@ -1,0 +1,28 @@
+fetch('http://localhost:5000/api/products')
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById('products');
+    data.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <img src="${p.image}" alt="${p.name}">
+        <div class="product-info">
+          <h2>${p.name}</h2>
+          <p>${p.price} EUR</p>
+          <button onclick="buy('${p.name}', ${p.price})">Купи</button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  });
+
+function buy(name, price) {
+  fetch('http://localhost:5000/api/checkout', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ items: [{ name, price }] })
+  })
+  .then(res => res.json())
+  .then(data => window.location.href = data.url);
+}
